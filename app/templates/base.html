@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Bridal House Content Pipeline{% endblock %}</title>
+  <style>
+    :root {
+      --rose: #b8637a;
+      --rose-light: #f7e9ec;
+      --ink: #3a2e33;
+      --muted: #8a7b80;
+      --border: #e6d7db;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #fffaf9;
+      color: var(--ink);
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+    h1 { font-size: 1.5rem; margin-bottom: 4px; }
+    .subtitle { color: var(--muted); margin-top: 0; margin-bottom: 32px; }
+    label { display: block; font-weight: 600; margin: 20px 0 6px; }
+    input[type=text], textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--border);
+      border-radius: 8px; font-size: 1rem; box-sizing: border-box; }
+    textarea { min-height: 80px; resize: vertical; }
+    .checklist label { display: flex; align-items: center; gap: 8px; font-weight: 400; margin: 8px 0; }
+    button, .btn {
+      background: var(--rose); color: white; border: none; padding: 10px 20px;
+      border-radius: 8px; font-size: 1rem; cursor: pointer; text-decoration: none; display: inline-block;
+    }
+    button.secondary, .btn.secondary { background: white; color: var(--rose); border: 1px solid var(--rose); }
+    .card {
+      border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 16px;
+      background: white;
+    }
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; }
+    .badge.ready { background: #e3f3e5; color: #2f7a3d; }
+    .badge.pending { background: var(--rose-light); color: var(--rose); }
+    .badge.changes_requested { background: #fdecdc; color: #b8622a; }
+    .badge.regenerating { background: #e8e6fb; color: #5b4bc4; }
+    .spinner {
+      width: 36px; height: 36px; border: 4px solid var(--rose-light); border-top-color: var(--rose);
+      border-radius: 50%; animation: spin 1s linear infinite; margin: 24px 0;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    pre.brief {
+      background: #fbf5f6; border: 1px solid var(--border); border-radius: 8px; padding: 16px;
+      white-space: pre-wrap; font-family: ui-monospace, monospace; font-size: 0.85rem;
+    }
+    .note { color: var(--muted); font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  {% block content %}{% endblock %}
+</body>
+</html>

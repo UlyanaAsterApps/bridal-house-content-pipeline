@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Review — {{ title }}{% endblock %}
+{% block content %}
+  <h1>{{ title }}</h1>
+  <p class="subtitle">Review each asset below. Approve it, or request changes and it'll regenerate
+    on its own, the rest of the pack won't be touched.</p>
+
+  {% for asset in assets %}
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong>{{ asset.label }}</strong>
+        <span class="badge {{ asset.status }}">{{ asset.status.replace('_', ' ') }}</span>
+      </div>
+      <p><a class="btn secondary" href="{{ asset.url }}" target="_blank" rel="noopener">Open {{ asset.filename }}</a></p>
+      {% if asset.feedback %}
+        <p class="note">Last note sent: "{{ asset.feedback }}"</p>
+      {% endif %}
+
+      {% if asset.status != 'regenerating' %}
+        <div style="display:flex; gap:10px; margin-top:12px;">
+          <form action="{{ url_for('approve_asset', slug=slug, asset=asset.key) }}" method="post">
+            <button type="submit">Approve</button>
+          </form>
+          <details>
+            <summary class="btn secondary" style="cursor:pointer;">Request changes</summary>
+            <form action="{{ url_for('request_changes', slug=slug, asset=asset.key) }}" method="post" style="margin-top:10px;">
+              <textarea name="note" placeholder="What should change on this one?" required></textarea>
+              <p><button type="submit">Send for regeneration</button></p>
+            </form>
+          </details>
+        </div>
+      {% else %}
+        <p class="note">Regenerating with your notes...</p>
+      {% endif %}
+    </div>
+  {% endfor %}
+
+  <script>
+    setTimeout(function () { window.location.reload(); }, 15000);
+  </script>
+{% endblock %}

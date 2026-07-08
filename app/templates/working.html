@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Working — {{ title }}{% endblock %}
+{% block content %}
+  <h1>{{ title }}</h1>
+  <div class="spinner"></div>
+  <p>{{ message }}</p>
+  <p class="note">You can leave this page, it'll pick up where it left off when you come back.</p>
+  <script>
+    setTimeout(function () { window.location.reload(); }, 10000);
+  </script>
+{% endblock %}

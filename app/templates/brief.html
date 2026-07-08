@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Design brief — {{ title }}{% endblock %}
+{% block content %}
+  <h1>{{ title }}</h1>
+  <p class="subtitle">All four assets are approved. Copy the brief below, open Claude Design yourself,
+    and paste it in alongside the brand reference image. That handoff step has to be done by hand,
+    there's no API for it yet.</p>
+
+  {% if brief_text %}
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+      <strong>Claude Design brief</strong>
+      <button type="button" id="copy-btn" class="secondary">Copy to clipboard</button>
+    </div>
+    <pre class="brief" id="brief-text">{{ brief_text }}</pre>
+    <script>
+      document.getElementById('copy-btn').addEventListener('click', function () {
+        navigator.clipboard.writeText(document.getElementById('brief-text').innerText);
+        this.innerText = 'Copied!';
+        setTimeout(() => { this.innerText = 'Copy to clipboard'; }, 2000);
+      });
+    </script>
+  {% else %}
+    <div class="spinner"></div>
+    <p>Finalizing the brief...</p>
+    <script>setTimeout(function () { window.location.reload(); }, 10000);</script>
+  {% endif %}
+
+  {% if canva_folder %}
+    <div class="card" style="margin-top:24px;">
+      <strong>Canva folder</strong>
+      {% if canva_folder.created %}
+        <p>Created and ready for the finished deck.</p>
+      {% elif canva_folder.attempted %}
+        <p class="note">Couldn't confirm the folder was created: {{ canva_folder.note or "no details given" }}.
+          You may need to create it by hand.</p>
+      {% else %}
+        <p class="note">Not attempted yet, this needs the Canva connector enabled on the routine.</p>
+      {% endif %}
+    </div>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}New content pack — Bridal House{% endblock %}
+{% block content %}
+  <h1>Bridal House Content Pack</h1>
+  <p class="subtitle">Enter a smaller-problem title and this will generate the standard five-piece
+    draft pack for it. Everything produced is a draft, it still needs your review.</p>
+
+  <form action="{{ url_for('submit') }}" method="post" enctype="multipart/form-data">
+    <label for="title">Smaller problem title</label>
+    <input type="text" id="title" name="title" placeholder="e.g. Prep and sectioning hair properly before styling starts" required>
+
+    <label for="reference_image">Design reference image <span class="note">(optional, used later for the Claude Design brief)</span></label>
+    <input type="file" id="reference_image" name="reference_image" accept="image/*">
+
+    <label>Outputs needed</label>
+    <div class="checklist">
+      {% for key in asset_keys %}
+        <label><input type="checkbox" name="outputs" value="{{ key }}" checked> {{ asset_labels[key] }}</label>
+      {% endfor %}
+    </div>
+
+    <p style="margin-top:28px;"><button type="submit">Generate content pack</button></p>
+  </form>
+{% endblock %}
