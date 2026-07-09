@@ -1,0 +1,39 @@
+{
+  "title": "Prep and sectioning hair properly before styling starts",
+  "checklist": {
+    "long_form": true,
+    "script": true,
+    "blog": true,
+    "sources": true
+  },
+  "reference_image": "runs/prep-and-sectioning-hair-properly-before-styling-starts/inputs/reference.jpg",
+  "stage": "queued",
+  "assets": {
+    "long_form": {
+      "status": "pending",
+      "file": "runs/prep-and-sectioning-hair-properly-before-styling-starts/long_form.docx",
+      "feedback": null
+    },
+    "script": {
+      "status": "pending",
+      "file": "runs/prep-and-sectioning-hair-properly-before-styling-starts/script.md",
+      "feedback": null
+    },
+    "blog": {
+      "status": "pending",
+      "file": "runs/prep-and-sectioning-hair-properly-before-styling-starts/blog.md",
+      "feedback": null
+    },
+    "sources": {
+      "status": "pending",
+      "file": "runs/prep-and-sectioning-hair-properly-before-styling-starts/sources.xlsx",
+      "feedback": null
+    }
+  },
+  "brief": null,
+  "canva_folder": {
+    "attempted": false,
+    "created": false,
+    "note": null
+  }
+}
