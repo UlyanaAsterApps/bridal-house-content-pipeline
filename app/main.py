@@ -82,12 +82,14 @@ def run_page(slug):
     if status["stage"] in WORKING_STAGES:
         return render_template(
             "working.html", slug=slug, title=status["title"],
-            message="Creating your outputs, this usually takes a few minutes...",
+            message="Creating your outputs. The pipeline checks in once an hour, "
+                     "so this can take up to an hour to start showing results.",
         )
     if status["stage"] == "brief_pending":
         return render_template(
             "working.html", slug=slug, title=status["title"],
-            message="All assets approved. Generating your Claude Design brief...",
+            message="All assets approved. Generating your Claude Design brief, "
+                     "again this runs on an hourly check-in so it can take up to an hour.",
         )
     if status["stage"] == "review":
         assets = [
